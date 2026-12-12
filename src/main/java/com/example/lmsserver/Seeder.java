@@ -179,12 +179,13 @@ public class Seeder implements CommandLineRunner
         return r;
     }
 
-    private Komentar komentar(Resenje resenje, Predavac predavac, String tekst)
+    private Komentar komentar(Resenje resenje, Predavac predavac, String tekst, int linijaKoda)
     {
         Komentar k = new Komentar();
         k.setResenje(resenje);
         k.setPredavac(predavac);
         k.setTekst(tekst);
+        k.setLinijaKoda(linijaKoda);
         return k;
     }
     //endregion
@@ -574,7 +575,7 @@ public class Seeder implements CommandLineRunner
             for(Zadatak z : uupKolZadaci)
             {
                 Resenje r = resenjeRepository.save(resenje(z, st,"https://git.example.com/resenja/" + s.getId() + "/" + z.getId(), uupKolT.getPocetak().plusMinutes(2), uupKolT.getKraj().minusMinutes(5), BigDecimal.valueOf(3.0)));
-                komentarRepository.save(komentar(r, pr1, "Rešenje je delimično tačno, obrati pažnju na granične slučajeve."));
+                komentarRepository.save(komentar(r, pr1, "Rešenje je delimično tačno, obrati pažnju na granične slučajeve.",10));
             }
         }
         List<Student> oopStudenti = studenti.stream()
@@ -588,7 +589,7 @@ public class Seeder implements CommandLineRunner
             for(Zadatak z : oopKolZadaci)
             {
                 Resenje r = resenjeRepository.save(resenje(z, st,"https://git.example.com/resenja/" + s.getId() + "/" + z.getId(), oopKolT.getPocetak().plusMinutes(2), oopKolT.getKraj().minusMinutes(5), BigDecimal.valueOf(3.0)));
-                komentarRepository.save(komentar(r, pr2, "Rešenje je delimično tačno, obrati pažnju na granične slučajeve."));
+                komentarRepository.save(komentar(r, pr2, "Rešenje je delimično tačno, obrati pažnju na granične slučajeve.",10));
             }
         }
         List<Student> bpStudenti = studenti.stream()
@@ -602,7 +603,7 @@ public class Seeder implements CommandLineRunner
             for(Zadatak z : bpKolZadaci)
             {
                 Resenje r = resenjeRepository.save(resenje(z, st,"https://git.example.com/resenja/" + s.getId() + "/" + z.getId(), bpKolT.getPocetak().plusMinutes(2), bpKolT.getKraj().minusMinutes(5), BigDecimal.valueOf(3.0)));
-                komentarRepository.save(komentar(r, pr3, "Rešenje je delimično tačno, obrati pažnju na granične slučajeve."));
+                komentarRepository.save(komentar(r, pr3, "Rešenje je delimično tačno, obrati pažnju na granične slučajeve.", 10));
             }
         }
         //endregion

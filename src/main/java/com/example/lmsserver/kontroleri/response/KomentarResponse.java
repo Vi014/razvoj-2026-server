@@ -10,4 +10,5 @@ public class KomentarResponse
     private Long predavacId;
     private String predavacImePrezime;
     private String tekst;
+    private Integer linijaKoda;
 }

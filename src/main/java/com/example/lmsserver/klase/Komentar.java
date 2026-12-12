@@ -34,4 +34,7 @@ public class Komentar
     @NotBlank
     @Column(nullable = false, length = 2000)
     private String tekst;
+
+    @NotNull
+    private Integer linijaKoda;
 }

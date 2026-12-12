@@ -154,6 +154,7 @@ public class Konverteri {
         response.setPredavacId(komentar.getPredavac().getId());
         response.setPredavacImePrezime(komentar.getPredavac().getIme() + " " + komentar.getPredavac().getPrezime());
         response.setTekst(komentar.getTekst());
+        response.setLinijaKoda(komentar.getLinijaKoda());
         return response;
     }
 
