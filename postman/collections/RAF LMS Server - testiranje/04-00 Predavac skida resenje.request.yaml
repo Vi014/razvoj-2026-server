@@ -9,11 +9,11 @@ headers:
   - key: Authorization
     value: "{{Predavac1Token}}"
     disabled: true
-    description: JWT pogresnog predavaca
+    description: JWT pogresnog predavaca [ppetrovic, NE drzi UUP]
   - key: Authorization
     value: "{{Predavac2Token}}"
     disabled: false
-    description: JWT ispravnog predavaca
+    description: JWT ispravnog predavaca [jjovanovic, drzi UUP]
 body:
   type: json
   content: ""

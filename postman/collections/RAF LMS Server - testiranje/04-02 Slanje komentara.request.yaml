@@ -20,6 +20,7 @@ body:
     {
     	"resenjeId": 22,
     	"predavacId": 2,
-    	"tekst": "Lorem ipsum dolor sit amet"	
+    	"tekst": "Lorem ipsum dolor sit amet",
+    	"linijaKoda": 67
     }
 order: 12901

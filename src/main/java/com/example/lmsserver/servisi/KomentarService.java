@@ -50,6 +50,7 @@ public class KomentarService
         komentar.setResenje(resenje);
         komentar.setPredavac(predavac);
         komentar.setTekst(request.getTekst().trim());
+        komentar.setLinijaKoda(request.getLinijaKoda());
         return Konverteri.getInstance().KomentarToKomentarResponse(komentarRepository.save(komentar));
     }
 

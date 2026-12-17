@@ -5,15 +5,19 @@ headers:
   - key: Authorization
     value: "{{Student1Token}}"
     disabled: false
-    description: JWT studenta
+    description: JWT ispravnog studenta [mpetrovic, polaze u terminu]
+  - key: Authorization
+    value: "{{Student2Token}}"
+    disabled: true
+    description: JWT pogresnog studenta [lpavlovic, ne slusa UUP]
   - key: Authorization
     value: "{{Predavac1Token}}"
     disabled: true
-    description: JWT pogresnog predavaca
+    description: JWT jednog predavaca
   - key: Authorization
     value: "{{Predavac2Token}}"
     disabled: true
-    description: JWT ispravnog predavaca
+    description: JWT drugog predavaca
 body:
   type: json
   content: ""

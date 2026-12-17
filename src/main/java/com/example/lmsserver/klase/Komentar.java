@@ -37,4 +37,7 @@ public class Komentar
 
     @NotNull
     private Integer linijaKoda;
+
+    // @NotNull
+    // private String fajlUPitanju;
 }

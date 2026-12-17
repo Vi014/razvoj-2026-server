@@ -1,6 +1,6 @@
 $kind: http-request
 url: http://localhost:8090/api/termin/update/5
-method: GET
+method: PUT
 headers:
   - key: Authorization
     value: "{{Student1Token}}"
@@ -9,19 +9,33 @@ headers:
   - key: Authorization
     value: "{{Predavac1Token}}"
     disabled: true
-    description: JWT pogresnog predavaca
+    description: JWT pogresnog predavaca [ppetrovic, NE drzi UUP]
   - key: Authorization
     value: "{{Predavac2Token}}"
     disabled: false
-    description: JWT ispravnog predavaca
+    description: JWT ispravnog predavacaJWT ispravnog predavaca [jjovanovic, drzi UUP]
 body:
   type: json
   content: |-
     {
     	"proveraId": 1,
     	"predavacId": 2,
-    	"datum": "2026-11-14",
-    	"pocetak": "2026-11-14T16:00:00Z",
-    	"kraj": "2026-11-14T18:00:00Z"
+    	"datum": "{{datum}}",
+    	"pocetak": "{{pocetak}}",
+    	"kraj": "{{kraj}}"
     }
+scripts:
+  - type: afterResponse
+    code: ""
+    language: text/javascript
+  - type: beforeRequest
+    code: |-
+      const now = new Date();
+      const iso = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
+      const hours = (h) => new Date(now.getTime() + h * 60 * 60 * 1000);
+
+      pm.variables.set('datum', now.toISOString().slice(0, 10));
+      pm.variables.set('pocetak', iso(hours(6)));
+      pm.variables.set('kraj', iso(hours(9)));
+    language: text/javascript
 order: 6262

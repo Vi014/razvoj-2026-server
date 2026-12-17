@@ -11,4 +11,5 @@ public class KomentarResponse
     private String predavacImePrezime;
     private String tekst;
     private Integer linijaKoda;
+    // private String fajlUPitanju;
 }
