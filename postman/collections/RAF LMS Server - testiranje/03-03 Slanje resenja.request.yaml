@@ -3,15 +3,15 @@ url: http://localhost:8090/api/resenje/predaj?zadatakId=8&resenjeUrl=https://git
 method: POST
 headers:
   - key: Authorization
-    value: "{{bearer_token_0cwo}}"
+    value: "{{Student1Token}}"
     disabled: false
     description: JWT studenta
   - key: Authorization
-    value: "{{bearer_token_0afx}}"
+    value: "{{Predavac1Token}}"
     disabled: true
     description: JWT pogresnog predavaca
   - key: Authorization
-    value: "{{bearer_token_05y3}}"
+    value: "{{Predavac2Token}}"
     disabled: true
     description: JWT ispravnog predavaca
 queryParams:

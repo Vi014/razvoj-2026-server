@@ -3,15 +3,15 @@ url: http://localhost:8090/api/termin/5/addStudents
 method: POST
 headers:
   - key: Authorization
-    value: "{{bearer_token_0cwo}}"
+    value: "{{Student1Token}}"
     disabled: true
     description: JWT studenta
   - key: Authorization
-    value: "{{bearer_token_0afx}}"
+    value: "{{Predavac1Token}}"
     disabled: true
     description: JWT pogresnog predavaca
   - key: Authorization
-    value: "{{bearer_token_05y3}}"
+    value: "{{Predavac2Token}}"
     disabled: false
     description: JWT ispravnog predavaca
 body:
