@@ -11,6 +11,7 @@ public class ZadatakResponse
     private Long terminId;
     private Integer redniBroj;
     private String opis;
-    private String pocetniKodUrl;
+    private String imeFajla;
+    private Long velicinaFajla;
     private BigDecimal maxPoena;
 }

@@ -2,6 +2,7 @@ package com.example.lmsserver.servisi;
 
 import com.example.lmsserver.exceptions.ConflictException;
 import com.example.lmsserver.exceptions.ResourceNotFoundException;
+import com.example.lmsserver.klase.Fajl;
 import com.example.lmsserver.klase.Termin;
 import com.example.lmsserver.klase.Zadatak;
 import com.example.lmsserver.kontroleri.request.ZadatakRequest;
@@ -9,10 +10,19 @@ import com.example.lmsserver.kontroleri.response.ZadatakResponse;
 import com.example.lmsserver.repozitorijumi.StudentTerminRepository;
 import com.example.lmsserver.repozitorijumi.TerminRepository;
 import com.example.lmsserver.repozitorijumi.ZadatakRepository;
+import com.example.lmsserver.servisi.fajlovi.FajlService;
 import com.example.lmsserver.util.Konverteri;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.Resource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -23,9 +33,10 @@ public class ZadatakService
     private final ZadatakRepository zadatakRepository;
     private final TerminRepository terminRepository;
     private final StudentTerminRepository studentTerminRepository;
+    private final FajlService fajlService;
 
     @Transactional
-    public ZadatakResponse save(ZadatakRequest request)
+    public ZadatakResponse save(ZadatakRequest request, MultipartFile file)
     {
         Termin termin = terminRepository.findById(request.getTerminId())
                 .orElseThrow(() -> new ResourceNotFoundException("Termin sa id " + request.getTerminId() + " ne postoji."));
@@ -44,12 +55,13 @@ public class ZadatakService
         // TODO (kada se uvede autentifikacija): prijavljeni predavac mora da drzi predmet provere
 
         Zadatak zadatak = Konverteri.getInstance().ZadatakRequestToZadatak(request);
+        zadatak.setPocetniKod(fajlService.sacuvaj(file));
         zadatak.setTermin(termin);
         return Konverteri.getInstance().ZadatakToZadatakResponse(zadatakRepository.save(zadatak));
     }
 
     @Transactional
-    public ZadatakResponse update(Long id, ZadatakRequest request)
+    public ZadatakResponse update(Long id, ZadatakRequest request, MultipartFile file)
     {
 
         Zadatak zadatak = getZadatak(id);
@@ -87,10 +99,16 @@ public class ZadatakService
         zadatak.setTermin(noviTermin);
         zadatak.setRedniBroj(redniBroj);
         zadatak.setOpis(request.getOpis());
-        zadatak.setPocetniKodUrl(request.getPocetniKodUrl());
         zadatak.setMaxPoena(request.getMaxPoena());
-
-        return Konverteri.getInstance().ZadatakToZadatakResponse(zadatakRepository.save(zadatak));
+        Fajl stari = null;
+        if (file != null)
+        {
+            stari = zadatak.getPocetniKod();
+            zadatak.setPocetniKod(fajlService.sacuvaj(file));
+        }
+        zadatakRepository.saveAndFlush(zadatak);
+        if (stari != null) obrisiAkoSeNeKoristi(stari);
+        return Konverteri.getInstance().ZadatakToZadatakResponse(zadatak);
     }
 
     @Transactional
@@ -105,7 +123,26 @@ public class ZadatakService
         }
 
         proveriDaStudentiNisuPoceli(termin.getId());
+        Fajl fajl = zadatak.getPocetniKod();
         zadatakRepository.delete(zadatak);
+        zadatakRepository.flush();
+        obrisiAkoSeNeKoristi(fajl);
+    }
+
+    private void obrisiAkoSeNeKoristi(Fajl fajl)
+    {
+        if (!zadatakRepository.existsByPocetniKodId(fajl.getId())) fajlService.obrisi(fajl);
+    }
+
+    @Transactional
+    public ResponseEntity<Resource> preuzmi(Long id)
+    {
+        Fajl fajl = getZadatak(id).getPocetniKod();
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                        .filename(fajl.getOriginalnoIme(), StandardCharsets.UTF_8).build().toString())
+                .body(fajlService.ucitaj(fajl));
     }
 
     private void proveriDaStudentiNisuPoceli(Long terminId)
@@ -123,7 +160,8 @@ public class ZadatakService
         response.setTerminId(zadatak.getTermin().getId());
         response.setRedniBroj(Integer.valueOf(zadatak.getRedniBroj()));
         response.setOpis(zadatak.getOpis());
-        response.setPocetniKodUrl(zadatak.getPocetniKodUrl());
+        response.setImeFajla(zadatak.getPocetniKod().getOriginalnoIme());
+        response.setVelicinaFajla(zadatak.getPocetniKod().getVelicina());
         response.setMaxPoena(zadatak.getMaxPoena());
         return response;
     }

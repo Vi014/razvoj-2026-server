@@ -35,10 +35,11 @@ public class Zadatak
     @Column(columnDefinition = "TEXT")
     private String opis;
 
-    @NotBlank
-    @Size(max = 500)
-    @Column(name = "pocetni_kod_url", nullable = false, length = 500)
-    private String pocetniKodUrl;
+    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "pocetni_kod_id", nullable = false)
+    @ToString.Exclude
+    private Fajl pocetniKod;
 
     @NotNull
     @DecimalMin(value = "0.0", inclusive = false)

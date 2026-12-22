@@ -7,9 +7,13 @@ import com.example.lmsserver.servisi.PristupService;
 import com.example.lmsserver.servisi.ZadatakService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequiredArgsConstructor
@@ -18,12 +22,13 @@ public class ZadatakController {
     final ZadatakService zadatakService;
     final PristupService pristupService;
 
-    @PostMapping(path = "/add")
+    @PostMapping(path = "/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('PREDAVAC') and @pristupService.jePredavacZaTermin(#zadatakRequest.terminId)")
     @ResponseStatus(HttpStatus.CREATED)
-    public ZadatakResponse addNewZadatak(@RequestBody @Valid ZadatakRequest zadatakRequest)
+    public ZadatakResponse addNewZadatak(@RequestPart("zadatak") @Valid ZadatakRequest zadatakRequest,
+                                         @RequestPart("file") MultipartFile file)
     {
-        return zadatakService.save(zadatakRequest);
+        return zadatakService.save(zadatakRequest, file);
     }
 
     @GetMapping(path = "{id}")
@@ -33,11 +38,22 @@ public class ZadatakController {
         return zadatakService.getZadatakId(id);
     }
 
-    @PutMapping("update/{id}")
-    @PreAuthorize("hasRole('PREDAVAC') and @pristupService.jePredavacZaZadatak(#id)")
-    public ZadatakResponse updateZadatak(@PathVariable Long id, @RequestBody @Valid ZadatakRequest request)
+    @GetMapping(path = "{id}/fajl")
+    @PreAuthorize("(hasRole('PREDAVAC') and @pristupService.jePredavacZaZadatak(#id)) "
+            + "or @pristupService.studentPolazeZadatak(#id)")
+    public ResponseEntity<Resource> preuzmi(@PathVariable Long id)
     {
-        return zadatakService.update(id, request);
+        return zadatakService.preuzmi(id);
+    }
+
+    @PutMapping(path = "update/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasRole('PREDAVAC') and @pristupService.jePredavacZaZadatak(#id) "
+            + "and @pristupService.jePredavacZaTermin(#request.terminId)")
+    public ZadatakResponse updateZadatak(@PathVariable Long id,
+                                         @RequestPart("zadatak") @Valid ZadatakRequest request,
+                                         @RequestPart(value = "file", required = false) MultipartFile file)
+    {
+        return zadatakService.update(id, request, file);
     }
 
     @DeleteMapping("delete/{id}")

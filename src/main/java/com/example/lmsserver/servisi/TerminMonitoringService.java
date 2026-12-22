@@ -102,7 +102,8 @@ public class TerminMonitoringService
         ResenjeMonitoringResponse response = new ResenjeMonitoringResponse();
         response.setResenjeId(r.getId());
         response.setZadatakId(r.getZadatak().getId());
-        response.setResenjeUrl(r.getResenjeUrl());
+        response.setImeFajla(r.getFajl().getOriginalnoIme());
+        response.setVelicinaFajla(r.getFajl().getVelicina());
         response.setPoeni(r.getPoeni());
         return response;
     }

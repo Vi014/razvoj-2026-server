@@ -29,7 +29,7 @@ public class PristupService {
         return id instanceof Number n ? n.longValue() : null;
     }
 
-    public   String ulogovaniUloga() {
+    public String ulogovaniUloga() {
         Jwt jwt = ulogovaniJwt();
         if (jwt == null) return null;
         Object uloga = jwt.getClaim("uloga");
@@ -129,6 +129,7 @@ public class PristupService {
     }
 
     public boolean studentuPripadaResenje(Long resenjeId) {
+        if (!"STUDENT".equals(ulogovaniUloga())) return false;
         Resenje resenje = resenjeRepository.findById(resenjeId)
                 .orElseThrow(() -> new RuntimeException("Resenje ne postoji"));
         return resenje.getStudentTermin().getStudent().getId().equals(ulogovaniId());

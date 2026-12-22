@@ -36,9 +36,10 @@ public class Resenje
     @ToString.Exclude
     private StudentTermin studentTermin;
 
-    @Size(max = 500)
-    @Column(name = "resenje_url", length = 500)
-    private String resenjeUrl;
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "fajl_id", unique = true)
+    @ToString.Exclude
+    private Fajl fajl;
 
 
     @DecimalMin("0.0")

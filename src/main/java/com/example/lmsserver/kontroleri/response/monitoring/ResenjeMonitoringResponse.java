@@ -9,6 +9,7 @@ public class ResenjeMonitoringResponse
 {
     private Long resenjeId;
     private Long zadatakId;
-    private String resenjeUrl;
+    private String imeFajla;
+    private Long velicinaFajla;
     private BigDecimal poeni;
 }

@@ -14,4 +14,6 @@ public interface ZadatakRepository extends JpaRepository<Zadatak, Long>
     boolean existsByTerminIdAndRedniBroj(Long terminId, Short redniBroj);
 
     boolean existsByTerminIdAndRedniBrojAndIdNot(Long terminId, Short redniBroj, Long id);
+
+    boolean existsByPocetniKodId(Long fajlId);
 }

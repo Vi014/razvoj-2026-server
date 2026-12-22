@@ -71,7 +71,6 @@ public class Konverteri {
         Zadatak zadatak = new Zadatak();
         zadatak.setRedniBroj(request.getRedniBroj().shortValue());
         zadatak.setOpis(request.getOpis());
-        zadatak.setPocetniKodUrl(request.getPocetniKodUrl());
         zadatak.setMaxPoena(request.getMaxPoena());
         return zadatak;
     }
@@ -83,7 +82,8 @@ public class Konverteri {
         response.setTerminId(zadatak.getTermin().getId());
         response.setRedniBroj(zadatak.getRedniBroj().intValue());
         response.setOpis(zadatak.getOpis());
-        response.setPocetniKodUrl(zadatak.getPocetniKodUrl());
+        response.setImeFajla(zadatak.getPocetniKod().getOriginalnoIme());
+        response.setVelicinaFajla(zadatak.getPocetniKod().getVelicina());
         response.setMaxPoena(zadatak.getMaxPoena());
         return response;
     }
@@ -139,7 +139,11 @@ public class Konverteri {
         response.setMaxPoena(resenje.getZadatak().getMaxPoena());
         response.setStudentId(resenje.getStudentTermin().getStudent().getId());
         response.setBrojIndeksa(resenje.getStudentTermin().getStudent().getBrojIndeksa());
-        response.setResenjeUrl(resenje.getResenjeUrl());
+        if (resenje.getFajl() != null)
+        {
+            response.setImeFajla(resenje.getFajl().getOriginalnoIme());
+            response.setVelicinaFajla(resenje.getFajl().getVelicina());
+        }
         response.setKrenuo(resenje.getStudentTermin().getUlazak());
         response.setPredao(resenje.getStudentTermin().getPredaja());
         response.setPoeni(resenje.getPoeni());

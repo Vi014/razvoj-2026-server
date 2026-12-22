@@ -6,8 +6,12 @@ import com.example.lmsserver.kontroleri.response.ResenjeResponse;
 import com.example.lmsserver.servisi.ResenjeService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.Resource;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequiredArgsConstructor
@@ -16,19 +20,25 @@ public class ResenjeController
 {
     final ResenjeService resenjeService;
 
-    @PostMapping(path = "/predaj")
-    //@PreAuthorize("hasRole('STUDENT') and @pristupService.studentPolazeZadatak(#zadatakId)")
-    @PreAuthorize("hasRole('STUDENT')")
-    public ResenjeResponse predajResenje(@RequestParam Long zadatakId, @RequestParam String resenjeUrl)
+    @PostMapping(path = "/predaj", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasRole('STUDENT') and @pristupService.studentPolazeZadatak(#zadatakId)")
+    public ResenjeResponse predajResenje(@RequestParam Long zadatakId, @RequestParam("file") MultipartFile file)
     {
-        return resenjeService.predajResenje(zadatakId, resenjeUrl);
+        return resenjeService.predajResenje(zadatakId, file);
     }
 
-    @PostMapping(path = "/azuriraj")
+    @PostMapping(path = "/azuriraj", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('STUDENT') and @pristupService.studentPolazeResenje(#resenjeId)")
-    public ResenjeResponse azurirajResenje(@RequestParam Long resenjeId, @RequestParam String resenjeUrl)
+    public ResenjeResponse azurirajResenje(@RequestParam Long resenjeId, @RequestParam("file") MultipartFile file)
     {
-        return resenjeService.azurirajResenje(resenjeId, resenjeUrl);
+        return resenjeService.azurirajResenje(resenjeId, file);
+    }
+
+    @GetMapping(path = "/{resenjeId}/fajl")
+    @PreAuthorize("@pristupService.studentuPripadaResenje(#resenjeId) or @pristupService.jePredavacZaResenje(#resenjeId)")
+    public ResponseEntity<Resource> preuzmi(@PathVariable Long resenjeId)
+    {
+        return resenjeService.preuzmi(resenjeId);
     }
 
     @PutMapping(path = "/{resenjeId}/poeni")

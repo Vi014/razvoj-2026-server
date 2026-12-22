@@ -22,11 +22,6 @@ public class ZadatakRequest
     @Size(max = 20000)
     private String opis;
 
-    @NotBlank
-    @Size(max = 500)
-    @Pattern(regexp = "^https?://\\S+$", message = "Url mora poceti sa http:// ili https://")
-    private String pocetniKodUrl;
-
     @NotNull
     @DecimalMin(value = "0.0", inclusive = false)
     private BigDecimal maxPoena;

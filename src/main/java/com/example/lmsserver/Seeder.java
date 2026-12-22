@@ -6,6 +6,9 @@ import com.example.lmsserver.klase.enumi.TipProvere;
 import com.example.lmsserver.klase.enumi.UlogaPredavaca;
 import com.example.lmsserver.klase.enumi.VrsteStudija;
 import com.example.lmsserver.repozitorijumi.*;
+import com.example.lmsserver.servisi.fajlovi.FajlService;
+import com.example.lmsserver.servisi.fajlovi.LocalStorageService;
+import com.example.lmsserver.servisi.fajlovi.StorageService;
 import com.example.lmsserver.util.EmailGenerator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
@@ -13,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -38,6 +42,8 @@ public class Seeder implements CommandLineRunner
     private final StudentTerminRepository studentTerminRepository;
     private final ResenjeRepository resenjeRepository;
     private final KomentarRepository komentarRepository;
+    private final FajlService fajlService;
+    private final StorageService storageService;
     private final PasswordEncoder passwordEncoder;
     //endregion
 
@@ -156,23 +162,42 @@ public class Seeder implements CommandLineRunner
         return t;
     }
 
-    private Zadatak zadatak(Termin termin, Short redniBroj, String opis, String pocetniKodURL, BigDecimal maxPoena)
+    private Fajl javaFajl(String imeKlase)
+    {
+        String kod = """
+            public class %s
+            {
+                public static void main(String[] args)
+                {
+                    // TODO
+                }
+            }
+            """.formatted(imeKlase);
+        return fajlService.sacuvaj(imeKlase + ".java", kod.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private Fajl sqlFajl(String ime)
+    {
+        return fajlService.sacuvaj(ime + ".sql", "-- TODO\n".getBytes(StandardCharsets.UTF_8));
+    }
+
+    private Zadatak zadatak(Termin termin, Short redniBroj, String opis, Fajl pocetniKod, BigDecimal maxPoena)
     {
         Zadatak z = new Zadatak();
         z.setTermin(termin);
         z.setRedniBroj(redniBroj);
         z.setOpis(opis);
-        z.setPocetniKodUrl(pocetniKodURL);
+        z.setPocetniKod(pocetniKod);
         z.setMaxPoena(maxPoena);
         return z;
     }
 
-    private Resenje resenje(Zadatak zadatak, StudentTermin studentTermin, String resenjeURL, LocalDateTime krenuo, LocalDateTime predao, BigDecimal poeni)
+    private Resenje resenje(Zadatak zadatak, StudentTermin studentTermin, Fajl resenje, LocalDateTime krenuo, LocalDateTime predao, BigDecimal poeni)
     {
         Resenje r = new Resenje();
         r.setZadatak(zadatak);
         r.setStudentTermin(studentTermin);
-        r.setResenjeUrl(resenjeURL);
+        r.setFajl(resenje);
         r.getStudentTermin().setUlazak(krenuo);
         r.getStudentTermin().setPredaja(krenuo);
         r.setPoeni(poeni);
@@ -194,6 +219,8 @@ public class Seeder implements CommandLineRunner
     public void run(String... args) throws Exception
     {
         if (smerRepository.count() > 0) return; // Ako je baza puna ne radi ništa
+
+        storageService.deleteAll();
 
         //region smerovi
         Smer rn = smerRepository.save(smer("RN", "Računarske nauke",            4, 8, VrsteStudija.OSNOVNE_AKADEMSKE));
@@ -552,15 +579,15 @@ public class Seeder implements CommandLineRunner
 
         //region Zadatak
         List<Zadatak> uupKolZadaci = new ArrayList<>();
-        uupKolZadaci.add(zadatakRepository.save(zadatak(uupKolT, (short) 1, "Ispisati sve parne brojeve u nizu.", "https://git.example.com/uup/kol/z1", new BigDecimal("5.00"))));
-        uupKolZadaci.add(zadatakRepository.save(zadatak(uupKolT, (short) 2, "Napisati funkciju koja okreće string.", "https://git.example.com/uup/kol/z2", new BigDecimal("5.00"))));
-        uupKolZadaci.add(zadatakRepository.save(zadatak(uupKolT, (short) 3, "Izračunati faktorijel rekurzivno.", "https://git.example.com/uup/kol/z3", new BigDecimal("10.00"))));
+        uupKolZadaci.add(zadatakRepository.save(zadatak(uupKolT, (short) 1, "Ispisati sve parne brojeve u nizu.", javaFajl("Zadatak1"), new BigDecimal("5.00"))));
+        uupKolZadaci.add(zadatakRepository.save(zadatak(uupKolT, (short) 2, "Napisati funkciju koja okreće string.", javaFajl("Zadatak2"), new BigDecimal("5.00"))));
+        uupKolZadaci.add(zadatakRepository.save(zadatak(uupKolT, (short) 3, "Izračunati faktorijel rekurzivno.", javaFajl("Zadatak3"), new BigDecimal("10.00"))));
         List<Zadatak> oopKolZadaci = new ArrayList<>();
-        oopKolZadaci.add(zadatakRepository.save(zadatak(oopKolT, (short) 1, "Implementirati klasu Krug sa metodama za obim i površinu.", "https://git.example.com/oop/kol/z1", new BigDecimal("10.00"))));
-        oopKolZadaci.add(zadatakRepository.save(zadatak(oopKolT, (short) 2, "Napraviti hijerarhiju Vozilo -> Automobil, Bicikl.", "https://git.example.com/oop/kol/z2", new BigDecimal("15.00"))));
+        oopKolZadaci.add(zadatakRepository.save(zadatak(oopKolT, (short) 1, "Implementirati klasu Krug sa metodama za obim i površinu.", javaFajl("Zadatak1"), new BigDecimal("10.00"))));
+        oopKolZadaci.add(zadatakRepository.save(zadatak(oopKolT, (short) 2, "Napraviti hijerarhiju Vozilo -> Automobil, Bicikl.", javaFajl("Zadatak2"), new BigDecimal("15.00"))));
         List<Zadatak> bpKolZadaci = new ArrayList<>();
-        bpKolZadaci.add(zadatakRepository.save(zadatak(bpKolT, (short) 1, "Napisati SELECT upit sa JOIN-om nad tabelama student i ispit.", "https://git.example.com/bp/kol/z1", new BigDecimal("10.00"))));
-        bpKolZadaci.add(zadatakRepository.save(zadatak(bpKolT, (short) 2, "Napisati upit sa GROUP BY i HAVING.", "https://git.example.com/bp/kol/z2", new BigDecimal("10.00"))));
+        bpKolZadaci.add(zadatakRepository.save(zadatak(bpKolT, (short) 1, "Napisati SELECT upit sa JOIN-om nad tabelama student i ispit.", sqlFajl("zadatak1"), new BigDecimal("10.00"))));
+        bpKolZadaci.add(zadatakRepository.save(zadatak(bpKolT, (short) 2, "Napisati upit sa GROUP BY i HAVING.", sqlFajl("zadatak2"), new BigDecimal("10.00"))));
         //endregion
 
         //region TerminStudent, Resenje, Komentar
@@ -574,7 +601,7 @@ public class Seeder implements CommandLineRunner
             StudentTermin st = studentTerminRepository.save(studentTermin(s, uupKolT, uupKolT.getPocetak().plusMinutes(2), uupKolT.getKraj().minusMinutes(5)));
             for(Zadatak z : uupKolZadaci)
             {
-                Resenje r = resenjeRepository.save(resenje(z, st,"https://git.example.com/resenja/" + s.getId() + "/" + z.getId(), uupKolT.getPocetak().plusMinutes(2), uupKolT.getKraj().minusMinutes(5), BigDecimal.valueOf(3.0)));
+                Resenje r = resenjeRepository.save(resenje(z, st, javaFajl("Zadatak" + z.getId()), uupKolT.getPocetak().plusMinutes(2), uupKolT.getKraj().minusMinutes(5), BigDecimal.valueOf(3.0)));
                 komentarRepository.save(komentar(r, pr1, "Rešenje je delimično tačno, obrati pažnju na granične slučajeve.",10));
             }
         }
@@ -588,7 +615,7 @@ public class Seeder implements CommandLineRunner
             StudentTermin st = studentTerminRepository.save(studentTermin(s, oopKolT, oopKolT.getPocetak().plusMinutes(2), oopKolT.getKraj().minusMinutes(5)));
             for(Zadatak z : oopKolZadaci)
             {
-                Resenje r = resenjeRepository.save(resenje(z, st,"https://git.example.com/resenja/" + s.getId() + "/" + z.getId(), oopKolT.getPocetak().plusMinutes(2), oopKolT.getKraj().minusMinutes(5), BigDecimal.valueOf(3.0)));
+                Resenje r = resenjeRepository.save(resenje(z, st,javaFajl("Zadatak" + z.getId()), oopKolT.getPocetak().plusMinutes(2), oopKolT.getKraj().minusMinutes(5), BigDecimal.valueOf(3.0)));
                 komentarRepository.save(komentar(r, pr2, "Rešenje je delimično tačno, obrati pažnju na granične slučajeve.",10));
             }
         }
@@ -602,7 +629,7 @@ public class Seeder implements CommandLineRunner
             StudentTermin st = studentTerminRepository.save(studentTermin(s, bpKolT, bpKolT.getPocetak().plusMinutes(2), bpKolT.getKraj().minusMinutes(5)));
             for(Zadatak z : bpKolZadaci)
             {
-                Resenje r = resenjeRepository.save(resenje(z, st,"https://git.example.com/resenja/" + s.getId() + "/" + z.getId(), bpKolT.getPocetak().plusMinutes(2), bpKolT.getKraj().minusMinutes(5), BigDecimal.valueOf(3.0)));
+                Resenje r = resenjeRepository.save(resenje(z, st,sqlFajl("zadatak" + z.getId()), bpKolT.getPocetak().plusMinutes(2), bpKolT.getKraj().minusMinutes(5), BigDecimal.valueOf(3.0)));
                 komentarRepository.save(komentar(r, pr3, "Rešenje je delimično tačno, obrati pažnju na granične slučajeve.", 10));
             }
         }

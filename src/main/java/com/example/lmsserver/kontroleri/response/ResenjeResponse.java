@@ -16,7 +16,8 @@ public class ResenjeResponse
     private BigDecimal maxPoena;
     private Long studentId;
     private String brojIndeksa;
-    private String resenjeUrl;
+    private String imeFajla;
+    private Long velicinaFajla;
     private LocalDateTime krenuo;
     private LocalDateTime predao;
     private BigDecimal poeni;
