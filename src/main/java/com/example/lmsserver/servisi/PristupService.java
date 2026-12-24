@@ -118,7 +118,7 @@ public class PristupService {
 
         StudentTermin studentTermin = studentTerminRepository.findByTerminIdAndStudentId(terminId, studentId);
 
-        if(LocalDateTime.now().isBefore(pocetak) || LocalDateTime.now().isAfter(kraj) || studentTermin.getStatus() == StatusPolaganja.NIJE_PRIJAVLJEN) return false;
+        if(LocalDateTime.now().isBefore(pocetak) || LocalDateTime.now().isAfter(kraj) || studentTermin == null || studentTermin.getStatus() == StatusPolaganja.NIJE_PRIJAVLJEN) return false;
         return studentTerminRepository.existsByTerminIdAndStudentId(terminId, studentId);
     }
 

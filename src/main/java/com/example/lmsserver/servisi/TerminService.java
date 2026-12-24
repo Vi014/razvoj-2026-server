@@ -150,8 +150,11 @@ public class TerminService
         response.setProveraId(termin.getProvera().getId());
         response.setProveraNaziv(termin.getProvera().getNaziv());
         response.setPredmetNaziv(termin.getProvera().getPredmet().getNaziv());
-        response.setPredavacId(termin.getPredavac().getId());
-        response.setPredavacImePrezime(termin.getPredavac().getIme() + " " + termin.getPredavac().getPrezime());
+        if (termin.getPredavac() != null) // predavac nije obavezan
+        {
+            response.setPredavacId(termin.getPredavac().getId());
+            response.setPredavacImePrezime(termin.getPredavac().getIme() + " " + termin.getPredavac().getPrezime());
+        }
         return response;
     }
 

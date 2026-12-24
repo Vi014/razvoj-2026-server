@@ -1,5 +1,7 @@
 package com.example.lmsserver.servisi;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import com.example.lmsserver.exceptions.ConflictException;
 import com.example.lmsserver.exceptions.ResourceNotFoundException;
 import com.example.lmsserver.klase.ProveraZnanja;
@@ -28,6 +30,56 @@ public class PrijavaService
     private final TerminRepository terminRepository;
     private final StudentRepository studentRepository;
     private final StudentPredmetRepository studentPredmetRepository;
+
+    public record PodaciZaUlazak(@NotNull Long terminId, @NotBlank String ime, @NotBlank String prezime,
+                                 @NotBlank String brojIndeksa, String grupa) {}
+    public record Provera(boolean dozvoljen, String poruka) {}
+    public record ImeStudenta(String ime, String prezime) {}
+
+    @Transactional
+    public ImeStudenta imeStudenta(Long studentId)
+    {
+        Student s = studentRepository.findById(studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Student ne postoji."));
+        return new ImeStudenta(s.getIme(), s.getPrezime());
+    }
+
+    @Transactional
+    public Provera proveriUlazak(Long studentId, PodaciZaUlazak p)
+    {
+        Student s = studentRepository.findById(studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Student ne postoji."));
+        if (!isto(s.getIme(), p.ime()) || !isto(s.getPrezime(), p.prezime())
+                || !isto(s.getBrojIndeksa(), p.brojIndeksa()))
+            return odbij("Ime, prezime ili broj indeksa se ne poklapaju sa ulogovanim studentom.");
+        String grupa = s.getGrupa() == null ? "" : s.getGrupa().getOznaka();
+        if (!isto(grupa, p.grupa() == null ? "" : p.grupa()))
+            return odbij("Uneta grupa se ne poklapa sa vašom grupom.");
+
+        Termin termin = terminRepository.findById(p.terminId()).orElse(null);
+        LocalDateTime sada = LocalDateTime.now();
+        if (termin == null || sada.isBefore(termin.getPocetak()) || sada.isAfter(termin.getKraj()))
+            return odbij("Izabrani termin ne postoji ili trenutno nije u toku.");
+
+        StudentTermin st = studentTerminRepository.findByTerminIdAndStudentId(termin.getId(), studentId);
+        if (st == null || st.getStatus() == StatusPolaganja.NIJE_PRIJAVLJEN)
+            return odbij("Niste prijavljeni za ovaj termin.");
+        if (st.getStatus() == StatusPolaganja.PREDAO)
+            return odbij("Već ste predali rad za ovaj termin.");
+        if (st.getStatus() == StatusPolaganja.NIJE_IZASAO)
+            return odbij("Evidentirano je da niste izašli na ovaj termin.");
+        return new Provera(true, null);
+    }
+
+    private static boolean isto(String izBaze, String uneto)
+    {
+        return izBaze != null && izBaze.trim().equalsIgnoreCase(uneto.trim());
+    }
+
+    private static Provera odbij(String poruka)
+    {
+        return new Provera(false, poruka);
+    }
 
     @Transactional
     public PrijavaResponse prijavi(PrijavaRequest request)

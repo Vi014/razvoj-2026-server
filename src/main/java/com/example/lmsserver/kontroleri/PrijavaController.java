@@ -18,6 +18,20 @@ public class PrijavaController
     final PrijavaService prijavaService;
     final PristupService pristupService;
 
+    @GetMapping("/ja")
+    @PreAuthorize("hasRole('STUDENT')")
+    public PrijavaService.ImeStudenta ja()
+    {
+        return prijavaService.imeStudenta(pristupService.ulogovaniId());
+    }
+
+    @PostMapping("/provera")
+    @PreAuthorize("hasRole('STUDENT')")
+    public PrijavaService.Provera provera(@RequestBody @Valid PrijavaService.PodaciZaUlazak podaci)
+    {
+        return prijavaService.proveriUlazak(pristupService.ulogovaniId(), podaci);
+    }
+
     @PostMapping(path = "/add")
     @PreAuthorize("hasRole('STUDENT')")
     @ResponseStatus(HttpStatus.CREATED)
