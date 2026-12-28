@@ -27,4 +27,6 @@ public class StudentUpdateRequest {
 
     private Long grupaId;
     private Long smerId;
+
+    private String password;
 }

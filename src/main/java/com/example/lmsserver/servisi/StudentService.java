@@ -13,6 +13,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -37,6 +38,7 @@ public class StudentService {
     final TerminRepository terminRepository;
     final ZadatakRepository zadatakRepository;
     //endregion
+    private final PasswordEncoder passwordEncoder;
 
     @Transactional
     public Student save(StudentRequest studentRequest) {
@@ -54,6 +56,7 @@ public class StudentService {
         student.setSmer(smer);
         student.setGrupa(grupa);
         student.setEmail(EmailGenerator.GenerateStudentEmail(student.getIme(), student.getPrezime(), student.getBrojIndeksa()));
+        student.setLozinka(passwordEncoder.encode(studentRequest.getPassword()));
 
         return studentRepository.save(student);
 
@@ -128,6 +131,9 @@ public class StudentService {
         if (request.getSmerId() != null)
             student.setSmer(smerRepository.findById(request.getSmerId())
                     .orElseThrow(() -> new ResourceNotFoundException("Odabrana grupa ne postoji.")));
+        if (request.getPassword() != null) {
+            student.setLozinka(passwordEncoder.encode(request.getPassword()));
+        }
 
         if (regenerateEmail)
             student.setEmail(EmailGenerator.GenerateStudentEmail(student));
@@ -166,6 +172,9 @@ public class StudentService {
         if (request.getSmerId() != null)
             student.setSmer(smerRepository.findById(request.getSmerId())
                     .orElseThrow(() -> new ResourceNotFoundException("Odabrana grupa ne postoji.")));
+        if (request.getPassword() != null) {
+            student.setLozinka(passwordEncoder.encode(request.getPassword()));
+        }
 
         if (regenerateEmail)
             student.setEmail(EmailGenerator.GenerateStudentEmail(student));

@@ -35,4 +35,7 @@ public class StudentRequest {
 
     @NotNull
     private Long smerId;
+
+    @NotNull
+    private String password;
 }
