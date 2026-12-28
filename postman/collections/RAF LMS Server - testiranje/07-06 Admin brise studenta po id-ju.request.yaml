@@ -1,0 +1,18 @@
+$kind: http-request
+url: http://localhost:8090/api/student/delete/id?id=1
+method: DELETE
+headers:
+  Authorization: "{{Predavac1Token}}"
+queryParams:
+  - key: id
+    value: "1"
+    disabled: false
+    description: ""
+  - key: id
+    value: "99"
+    disabled: true
+    description: ""
+body:
+  type: json
+  content: ""
+order: 33794

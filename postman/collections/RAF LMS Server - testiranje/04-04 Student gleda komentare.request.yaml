@@ -1,11 +1,15 @@
 $kind: http-request
-url: http://localhost:8090/api/komentar/resenje/22
+url: http://localhost:8090/api/komentar/resenje/1
 method: GET
 headers:
   - key: Authorization
     value: "{{Student1Token}}"
+    disabled: true
+    description: JWT ispravnog studenta [mpetrovic, polaze u terminu]
+  - key: Authorization
+    value: "{{Student2Token}}"
     disabled: false
-    description: JWT studenta
+    description: JWT pogresnog studenta [lpavlovic, ne slusa UUP]
   - key: Authorization
     value: "{{Predavac1Token}}"
     disabled: true

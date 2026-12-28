@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://localhost:8090/api/termin/1
+method: GET
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: true
+    description: JWT studenta
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: true
+    description: JWT jednog predavaca
+  - key: Authorization
+    value: "{{Predavac2Token}}"
+    disabled: false
+    description: JWT drugog predavaca
+body:
+  type: json
+  content: ""
+order: 23748

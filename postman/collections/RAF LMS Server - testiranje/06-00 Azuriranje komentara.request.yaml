@@ -1,0 +1,26 @@
+$kind: http-request
+url: http://localhost:8090/api/komentar/update/2
+method: PUT
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: true
+    description: JWT studenta
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: true
+    description: JWT pogresnog predavaca
+  - key: Authorization
+    value: "{{Predavac2Token}}"
+    disabled: false
+    description: JWT ispravnog predavaca
+body:
+  type: json
+  content: |-
+    {
+
+    	"predavacId": 2,
+    	"tekst": "Lorem ipsum dolor sit amet",
+    	"linijaKoda": 67
+    }
+order: 16413

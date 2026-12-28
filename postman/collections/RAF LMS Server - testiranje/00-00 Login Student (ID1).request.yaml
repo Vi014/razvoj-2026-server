@@ -11,3 +11,10 @@ body:
     	"uloga": "STUDENT"
     }
 order: 1000
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+        pm.collectionVariables.set("Student1Token", "Bearer " + pm.response.json().token);
+      }
+    language: text/javascript

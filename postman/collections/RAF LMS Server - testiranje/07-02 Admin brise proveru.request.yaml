@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8090/api/provera/delete/5
+method: DELETE
+headers:
+  Authorization: "{{Predavac1Token}}"
+body:
+  type: json
+  content: ""
+order: 30268

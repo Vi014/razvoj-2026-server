@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8090/api/student/add
+method: POST
+headers:
+  Authorization: "{{Predavac1Token}}"
+body:
+  type: json
+  content: |-
+    {
+    	"ime": "Žibe",
+    	"prezime": "Nesi",
+    	"jmbg": "0607986387619",
+    	"godina": 4,
+    	"brojIndeksa": "67/2015 SI",
+    	"grupaId": null,
+    	"smerId": 3,
+    	"password": "lozinka123"
+    }
+order: 31268

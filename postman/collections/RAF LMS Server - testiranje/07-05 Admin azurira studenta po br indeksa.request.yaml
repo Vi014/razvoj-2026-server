@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8090/api/student/update/index?brojIndeksa=67/2015 SI
+method: PUT
+headers:
+  Authorization: "{{Predavac1Token}}"
+queryParams:
+  - key: brojIndeksa
+    value: 67/2015 SI
+    disabled: false
+    description: ""
+body:
+  type: json
+  content: |-
+    {
+    	"ime": "Biže",
+    	"godina": 3,
+    	"password": "lozinka123"
+    }
+order: 33268

@@ -1,0 +1,29 @@
+$kind: http-request
+url: http://localhost:8090/api/student/all/paginated?page=2&size=3
+method: GET
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: true
+    description: JWT studenta
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: false
+    description: JWT jednog predavaca
+  - key: Authorization
+    value: "{{Predavac2Token}}"
+    disabled: true
+    description: JWT drugog predavaca
+queryParams:
+  - key: page
+    value: "2"
+    disabled: false
+    description: ""
+  - key: size
+    value: "3"
+    disabled: false
+    description: ""
+body:
+  type: json
+  content: ""
+order: 21677

@@ -1,0 +1,16 @@
+$kind: http-request
+url: http://localhost:8090/api/prijava/ja
+method: GET
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: false
+    description: JWT studenta
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: true
+    description: JWT predavaca
+body:
+  type: json
+  content: ""
+order: 17504

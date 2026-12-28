@@ -1,0 +1,16 @@
+$kind: http-request
+url: http://localhost:8090/api/student/update/id?id=87
+method: PUT
+headers:
+  Authorization: "{{Predavac1Token}}"
+queryParams:
+  id: "87"
+body:
+  type: json
+  content: |-
+    {
+    	"ime": "Žibeži",
+    	"prezime": "Nesić",
+    	"password": "lozinka67"
+    }
+order: 32268

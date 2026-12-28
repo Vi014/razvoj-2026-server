@@ -1,0 +1,18 @@
+$kind: http-request
+url: http://localhost:8090/api/student/delete/index?brojIndeksa=67/2015 SI
+method: DELETE
+headers:
+  Authorization: "{{Predavac1Token}}"
+queryParams:
+  - key: brojIndeksa
+    value: 67/2015 SI
+    disabled: false
+    description: ""
+  - key: brojIndeksa
+    value: X
+    disabled: true
+    description: ""
+body:
+  type: json
+  content: ""
+order: 34268

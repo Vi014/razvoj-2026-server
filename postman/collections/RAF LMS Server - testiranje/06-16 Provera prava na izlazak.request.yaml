@@ -1,0 +1,27 @@
+$kind: http-request
+url: http://localhost:8090/api/prijava/provera
+method: POST
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: false
+    description: JWT ispravnog studenta
+  - key: Authorization
+    value: "{{Student2Token}}"
+    disabled: true
+    description: JWT pogresnog studenta
+  - key: Authorization
+    value: "{{Predavac2Token}}"
+    disabled: true
+    description: JWT predavaca
+body:
+  type: json
+  content: |-
+    {
+    	"terminId": 5,
+    	"ime": "Marko",
+    	"prezime": "Petrović",
+    	"brojIndeksa": "1/2021 RN",
+    	"grupa": "101"
+    }
+order: 27268

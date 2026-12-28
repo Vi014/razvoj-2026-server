@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:8090/api/komentar/delete/4?predavacId=2
+method: DELETE
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: true
+    description: JWT studenta
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: true
+    description: JWT pogresnog predavaca
+  - key: Authorization
+    value: "{{Predavac2Token}}"
+    disabled: false
+    description: JWT ispravnog predavaca
+queryParams:
+  - key: predavacId
+    value: "2"
+    disabled: false
+    description: ""
+body:
+  type: json
+  content: ""
+order: 17413

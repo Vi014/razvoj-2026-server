@@ -3,12 +3,12 @@ variables:
   - key: Student1Token
     secret: true
     disabled: false
+  - key: Student2Token
+    secret: true
+    disabled: false
   - key: Predavac1Token
     secret: true
     disabled: false
   - key: Predavac2Token
     secret: true
-    disabled: false
-  - key: Student2Token
-    value: ""
     disabled: false

@@ -1,0 +1,23 @@
+$kind: http-request
+url: http://localhost:8090/api/provera/all/paginated?page=0&size=2
+method: GET
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: true
+    description: JWT studenta
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: false
+    description: JWT jednog predavaca
+  - key: Authorization
+    value: "{{Predavac2Token}}"
+    disabled: true
+    description: JWT drugog predavaca
+queryParams:
+  page: "0"
+  size: "2"
+body:
+  type: json
+  content: ""
+order: 18677

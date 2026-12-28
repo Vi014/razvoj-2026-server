@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8090/api/provera/add
+method: POST
+headers:
+  Authorization: "{{Predavac1Token}}"
+body:
+  type: json
+  content: |-
+    {
+    	"predmetId": 1,
+    	"naziv": "LoremIpsum",
+    	"tip": "OSTALO",
+    	"pragPoena": 50.0
+    }
+order: 28268

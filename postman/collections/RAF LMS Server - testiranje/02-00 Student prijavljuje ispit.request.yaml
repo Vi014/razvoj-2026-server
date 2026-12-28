@@ -1,0 +1,24 @@
+$kind: http-request
+url: http://localhost:8090/api/prijava/add
+method: POST
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: false
+    description: JWT ispravnog studenta
+  - key: Authorization
+    value: "{{Student2Token}}"
+    disabled: true
+    description: JWT pogresnog studenta
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: true
+    description: JWT predavaca
+body:
+  type: json
+  content: |-
+    {
+    	"terminId": 5,
+    	"studentId": 1
+    }
+order: 5901

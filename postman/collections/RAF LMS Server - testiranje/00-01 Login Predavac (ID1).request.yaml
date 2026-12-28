@@ -10,4 +10,11 @@ body:
     	"lozinka": "lozinka123",
     	"uloga": "PREDAVAC"
     }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+        pm.collectionVariables.set("Predavac1Token", "Bearer " + pm.response.json().token);
+      }
+    language: text/javascript
 order: 1730
