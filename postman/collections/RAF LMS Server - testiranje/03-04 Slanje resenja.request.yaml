@@ -1,5 +1,5 @@
 $kind: http-request
-url: http://localhost:8090/api/resenje/predaj?zadatakId=8&resenjeUrl=https://git.example.com/nesto/nesto/resenje
+url: http://localhost:8090/api/resenje/predaj?zadatakId=8
 method: POST
 headers:
   - key: Authorization
@@ -15,9 +15,17 @@ headers:
     disabled: true
     description: JWT predavaca
 queryParams:
-  zadatakId: "8"
-  resenjeUrl: https://git.example.com/nesto/nesto/resenje
+  - key: zadatakId
+    value: "8"
+    disabled: false
+    description: ""
 body:
-  type: json
-  content: ""
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - testFiles/lmsSolution.zip
+      description: ""
+      disabled: false
 order: 8901

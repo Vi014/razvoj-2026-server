@@ -15,13 +15,24 @@ headers:
     disabled: false
     description: JWT ispravnog predavaca [jjovanovic, drzi UUP]
 body:
-  type: json
-  content: |-
-    {
-    	"terminId": 5,
-    	"redniBroj": 1,
-    	"opis": "Lorem ipsum dolor sit amet",
-    	"pocetniKodUrl": "https://git.example.com/nesto/nesto",
-    	"maxPoena": 50.0
-    }
+  type: formdata
+  content:
+    - type: text
+      key: zadatak
+      value: |-
+        {
+        	"terminId": 5,
+        	"redniBroj": 1,
+        	"opis": "Lorem ipsum dolor sit amet",
+        	"maxPoena": 50.0
+        }
+      contentType: application/json
+      description: ""
+      disabled: false
+    - type: file
+      key: file
+      src:
+        - testFiles/lmsSample.zip
+      description: ""
+      disabled: false
 order: 4901

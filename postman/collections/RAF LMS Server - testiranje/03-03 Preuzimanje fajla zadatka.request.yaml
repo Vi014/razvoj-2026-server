@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:8090/api/zadatak/8/fajl
+method: GET
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: true
+    description: JWT ispravnog studenta [mpetrovic, polaze u terminu]
+  - key: Authorization
+    value: "{{Student2Token}}"
+    disabled: true
+    description: JWT pogresnog studenta [lpavlovic, ne slusa UUP]
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: false
+    description: JWT pogresnog predavaca
+  - key: Authorization
+    value: "{{Predavac2Token}}"
+    disabled: true
+    description: JWT ispravnog predavaca
+body:
+  type: json
+  content: ""
+examples: .resources/03-03 Preuzimanje fajla zadatka.resources/examples
+order: 8803

@@ -1,0 +1,38 @@
+$kind: http-request
+url: http://localhost:8090/api/zadatak/update/8
+method: PUT
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: true
+    description: JWT studenta
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: true
+    description: JWT pogresnog predavaca [ppetrovic, NE drzi UUP]
+  - key: Authorization
+    value: "{{Predavac2Token}}"
+    disabled: false
+    description: JWT ispravnog predavaca [jjovanovic, drzi UUP]
+body:
+  type: formdata
+  content:
+    - type: text
+      key: zadatak
+      value: |-
+        {
+        	"terminId": 5,
+        	"redniBroj": 1,
+        	"opis": "The quick brown fox jumps over the lazy dog",
+        	"maxPoena": 50.0
+        }
+      contentType: application/json
+      description: ""
+      disabled: false
+    - type: file
+      key: file
+      src:
+        - testFiles/lmsSampleUpdated.zip
+      description: ""
+      disabled: false
+order: 27986

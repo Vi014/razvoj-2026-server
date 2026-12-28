@@ -1,0 +1,31 @@
+$kind: http-request
+url: http://localhost:8090/api/resenje/azuriraj?resenjeId=22
+method: POST
+headers:
+  - key: Authorization
+    value: "{{Student1Token}}"
+    disabled: false
+    description: JWT ispravnog studenta [mpetrovic, polaze u terminu]
+  - key: Authorization
+    value: "{{Student2Token}}"
+    disabled: true
+    description: JWT pogresnog studenta [lpavlovic, ne slusa UUP]
+  - key: Authorization
+    value: "{{Predavac1Token}}"
+    disabled: true
+    description: JWT predavaca
+queryParams:
+  - key: resenjeId
+    value: "22"
+    disabled: false
+    description: ""
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - testFiles/lmsSolutionUpdated.zip
+      description: ""
+      disabled: false
+order: 28084
