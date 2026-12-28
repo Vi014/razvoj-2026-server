@@ -103,21 +103,31 @@ public class PrijavaService
             throw new ConflictException("Student ne slusa predmet " + provera.getPredmet().getSifra() + ".");
         }
 
-        if (studentTerminRepository.existsByTerminIdAndStudentId(termin.getId(), student.getId()))
+        // ex-tudu: ovo izmeniti u proveru da li je status prijave NIJE_PRIJAVLJEN (ako je bilo sta drugo onda se okida izuzetak)
+        if (studentTerminRepository.findByTerminIdAndStudentId(termin.getId(), student.getId()).getStatus() != StatusPolaganja.NIJE_PRIJAVLJEN)
         {
             throw new ConflictException("Student je vec prijavljen na ovaj termin.");
         }
 
-
-        if (studentTerminRepository.existsPrijavaZaProveru(student.getId(), provera.getId()))
+        // ex-tudu: za ovo mora da postoji izuzetak terimna za koji se prijavljujemo (inc postaje nemoguce prijaviti se)
+        if (studentTerminRepository.existsPrijavaZaProveru(student.getId(), provera.getId(), termin.getId()))
         {
             throw new ConflictException("Student je vec prijavljen na drugi termin iste provere.");
         }
 
-        StudentTermin prijava = new StudentTermin();
-        prijava.setTermin(termin);
-        prijava.setStudent(student);  // status je PRIJAVLJEN po podrazumevanoj vrednosti
-        return Konverteri.getInstance().StudentTerminToPrijavaResponse(studentTerminRepository.save(prijava));
+        if(studentTerminRepository.existsByTerminIdAndStudentId(termin.getId(), student.getId()))
+        {
+            studentTerminRepository.updateStatusPrijavljen(termin.getId(), student.getId());
+            return Konverteri.getInstance().StudentTerminToPrijavaResponse(studentTerminRepository.findByTerminIdAndStudentId(termin.getId(), student.getId()));
+        }
+        else
+        {
+            throw new ConflictException("Student ne polaze predmet u ovom terminu.");
+            /* StudentTermin prijava = new StudentTermin();
+            prijava.setTermin(termin);
+            prijava.setStudent(student);  // status je PRIJAVLJEN po podrazumevanoj vrednosti
+            return Konverteri.getInstance().StudentTerminToPrijavaResponse(studentTerminRepository.save(prijava));*/
+        }
     }
 
     @Transactional

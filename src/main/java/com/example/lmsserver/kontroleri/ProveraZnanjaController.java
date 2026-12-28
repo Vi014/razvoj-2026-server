@@ -36,7 +36,8 @@ public class ProveraZnanjaController
     @PreAuthorize("hasRole('ADMIN') or hasRole('PREDAVAC')")
     public PageResponse<ProveraZnanjaResponse> getAllProveraZnanjaPodaciPaginated(@RequestParam(defaultValue = "0") Integer page, @RequestParam(defaultValue = "10") Integer size)
     {
-        return PageResponse.of(proveraZnanjaService.findAll(page, size), Konverteri.getInstance()::ProveraZnanjaToProveraZnanjaResponse);
+        //return PageResponse.of(proveraZnanjaService.findAll(page, size), Konverteri.getInstance()::ProveraZnanjaToProveraZnanjaResponse);
+        return PageResponse.of(proveraZnanjaService.findAll(page, size), response -> response);
     }
 
     @GetMapping(path = "/{id}")

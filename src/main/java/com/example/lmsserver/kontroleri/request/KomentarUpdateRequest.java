@@ -18,4 +18,7 @@ public class KomentarUpdateRequest
     @NotBlank
     @Size(max = 2000)
     private String tekst;
+
+    @NotNull
+    private Integer linijaKoda;
 }

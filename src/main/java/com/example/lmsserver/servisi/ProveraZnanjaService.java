@@ -71,7 +71,6 @@ public class ProveraZnanjaService
     @Transactional
     public void delete(Long id)
     {
-
         ProveraZnanja provera = findById(id);
 
         if (terminService.proveraJePocela(id))
@@ -84,9 +83,11 @@ public class ProveraZnanjaService
 
 
     @Transactional
-    public Page<ProveraZnanja> findAll(int page, int size)
+    public Page<ProveraZnanjaResponse> findAll(int page, int size)
     {
-        return proveraZnanjaRepository.findAll(PageRequest.of(page, size, Sort.by("id").descending()));
+        return proveraZnanjaRepository
+                .findAll(PageRequest.of(page, size, Sort.by("id").descending()))
+                .map(Konverteri.getInstance()::ProveraZnanjaToProveraZnanjaResponse);
     }
 
     @Transactional
@@ -109,6 +110,4 @@ public class ProveraZnanjaService
         response.setPredmetNaziv(provera.getPredmet().getNaziv());
         return response;
     }
-
-
 }

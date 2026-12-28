@@ -43,13 +43,13 @@ public class StudentController {
     }
 
     @GetMapping(path="/podaci/id")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('PREDAVAC') or pristupService.jeSvojId(#id)")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('PREDAVAC') or @pristupService.jeSvojId(#id)")
     public StudentResponse getStudentById(@RequestParam Long id){ // ovde koristimo RequestParam samo zbog konzistentnosti sa getByIndeks
         return studentService.findById(id);
     }
 
     @GetMapping(path="/podaci/index")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('PREDAVAC') or pristupService.jeSvojIndeks(#brojIndeksa)")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('PREDAVAC') or @pristupService.jeSvojIndeks(#brojIndeksa)")
     public StudentResponse getStudentByIndeks(@RequestParam String brojIndeksa){ // RequestParam pouzdaniji od PathVariable jer br indeksa ima kosu crtu i razmak u sebi
         return studentService.findByIndeks(brojIndeksa);
     }

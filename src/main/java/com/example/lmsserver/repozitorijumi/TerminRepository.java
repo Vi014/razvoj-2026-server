@@ -19,7 +19,7 @@ public interface TerminRepository extends JpaRepository<Termin, Long>
     @Query("select t from Termin t where t.provera.predmet.id = :predmetId order by t.pocetak")
     List<Termin> getTerminiPredmeta(@Param("predmetId") Long predmetId);
 
-    @Query("select t from Termin t where t.provera= :proveraId order by t.pocetak")
+    @Query("select t from Termin t where t.provera.id = :proveraId order by t.pocetak")
     List<Termin> getTerminiProvere(@Param("proveraId") Long proveraId);
 
     boolean existsByProveraIdAndPocetakLessThanEqual(Long proveraId, LocalDateTime vreme);

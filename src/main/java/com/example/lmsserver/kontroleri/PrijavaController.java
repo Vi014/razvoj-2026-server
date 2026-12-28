@@ -33,7 +33,7 @@ public class PrijavaController
     }
 
     @PostMapping(path = "/add")
-    @PreAuthorize("hasRole('STUDENT')")
+    @PreAuthorize("hasRole('STUDENT') and @pristupService.jeSvojId(#prijavaRequest.studentId)")
     @ResponseStatus(HttpStatus.CREATED)
     public PrijavaResponse prijaviStudenta(@RequestBody @Valid PrijavaRequest prijavaRequest)
     {
@@ -41,7 +41,7 @@ public class PrijavaController
     }
 
     @PutMapping("/remove")
-    @PreAuthorize("hasRole('STUDENT')")
+    @PreAuthorize("hasRole('STUDENT') and @pristupService.jeSvojId(#request.studentId)")
     public PrijavaResponse odjaviStudenta(@RequestBody @Valid PrijavaRequest request)
     {
         return prijavaService.odjavi(request);
