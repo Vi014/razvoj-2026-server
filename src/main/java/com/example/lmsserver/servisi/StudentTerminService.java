@@ -38,4 +38,11 @@ public class StudentTerminService {
             studentTerminRepository.save(studentTermin);
         }
     }
+
+    @Transactional
+    public void removeStudentsFromTermin(Long terminId, List<Long> studentIds) {
+        for(Long studentId : studentIds) {
+            studentTerminRepository.deleteByTerminIdAndStudentId(terminId, studentId);
+        }
+    }
 }

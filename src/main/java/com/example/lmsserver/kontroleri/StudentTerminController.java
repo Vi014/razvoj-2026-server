@@ -20,4 +20,10 @@ public class StudentTerminController {
     public void addStudentsToTermin(@PathVariable Long terminId, @RequestBody List<Long> studentIds) {
         studentTerminService.addStudentsToTermin(terminId, studentIds);
     }
+
+    @DeleteMapping(path = "/{terminId}/removeStudents")
+    @PreAuthorize("hasRole('PREDAVAC') and @pristupService.jePredavacZaTermin(#terminId)")
+    public void removeStudentsFromTermin(@PathVariable Long terminId, @RequestBody List<Long> studentIds) {
+        studentTerminService.removeStudentsFromTermin(terminId, studentIds);
+    }
 }

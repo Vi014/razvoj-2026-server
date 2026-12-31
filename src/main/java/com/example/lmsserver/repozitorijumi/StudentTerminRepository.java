@@ -33,6 +33,8 @@ public interface StudentTerminRepository extends JpaRepository<StudentTermin, Lo
 
     long countByTerminIdAndUlazakIsNull(Long terminId);
 
+    void deleteByTerminIdAndStudentId(Long terminId, Long studentId);
+
 
     // da li je student vec prijavljen na bilo koji termin zadate provere
     @Query("select count(st) > 0 from StudentTermin st where st.student.id = :studentId and st.termin.provera.id = :proveraId and st.termin.id != :terminId")
