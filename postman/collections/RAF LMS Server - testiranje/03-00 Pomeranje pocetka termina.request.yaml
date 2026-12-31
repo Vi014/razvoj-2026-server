@@ -31,11 +31,17 @@ scripts:
   - type: beforeRequest
     code: |-
       const now = new Date();
-      const iso = (d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
-      const hours = (h) => new Date(now.getTime() + h * 60 * 60 * 1000);
+      const localDateTime = (d) => {
+        const pad = (value) => String(value).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      };
+      const secondsFromNow = (s) => new Date(now.getTime() + s * 1000);
+      const minutesFromNow = (m) => new Date(now.getTime() + m * 60 * 1000);
+      const hoursFromNow	 = (h) => new Date(now.getTime() + h * 60 * 60 * 1000);
 
-      pm.variables.set('datum', now.toISOString().slice(0, 10));
-      pm.variables.set('pocetak', iso(hours(6)));
-      pm.variables.set('kraj', iso(hours(9)));
+      const pocetak = localDateTime(secondsFromNow(1));
+      pm.variables.set('datum', pocetak.slice(0, 10));
+      pm.variables.set('pocetak', pocetak);
+      pm.variables.set('kraj', localDateTime(hoursFromNow(3)));
     language: text/javascript
 order: 6262

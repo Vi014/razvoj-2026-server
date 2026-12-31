@@ -15,10 +15,7 @@ headers:
     disabled: true
     description: JWT predavaca
 queryParams:
-  - key: zadatakId
-    value: "8"
-    disabled: false
-    description: ""
+  zadatakId: "8"
 body:
   type: formdata
   content:

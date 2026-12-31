@@ -4,7 +4,7 @@ method: GET
 headers:
   - key: Authorization
     value: "{{Student1Token}}"
-    disabled: true
+    disabled: false
     description: JWT ispravnog studenta [mpetrovic, polaze u terminu]
   - key: Authorization
     value: "{{Student2Token}}"
@@ -12,7 +12,7 @@ headers:
     description: JWT pogresnog studenta [lpavlovic, ne slusa UUP]
   - key: Authorization
     value: "{{Predavac1Token}}"
-    disabled: false
+    disabled: true
     description: JWT pogresnog predavaca
   - key: Authorization
     value: "{{Predavac2Token}}"
