@@ -159,6 +159,7 @@ public class Konverteri {
         response.setPredavacImePrezime(komentar.getPredavac().getIme() + " " + komentar.getPredavac().getPrezime());
         response.setTekst(komentar.getTekst());
         response.setLinijaKoda(komentar.getLinijaKoda());
+        response.setFajlUPitanju(komentar.getFajlUPitanju());
         return response;
     }
 

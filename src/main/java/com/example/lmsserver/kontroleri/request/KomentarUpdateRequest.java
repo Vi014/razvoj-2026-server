@@ -21,4 +21,8 @@ public class KomentarUpdateRequest
 
     @NotNull
     private Integer linijaKoda;
+
+    @NotBlank
+    @Size(max = 1024)
+    private String fajlUPitanju;
 }

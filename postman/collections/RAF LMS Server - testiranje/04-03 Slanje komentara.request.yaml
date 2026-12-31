@@ -21,6 +21,7 @@ body:
     	"resenjeId": 22,
     	"predavacId": 2,
     	"tekst": "Lorem ipsum dolor sit amet",
-    	"linijaKoda": 67
+    	"linijaKoda": 67,
+    	"fajlUPitanju": "./src/main/java/org/example/Main.java"
     }
 order: 12901

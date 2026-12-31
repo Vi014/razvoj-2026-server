@@ -1,5 +1,5 @@
 $kind: http-request
-url: http://localhost:8090/api/komentar/update/2
+url: http://localhost:8090/api/komentar/update/22
 method: PUT
 headers:
   - key: Authorization
@@ -18,9 +18,9 @@ body:
   type: json
   content: |-
     {
-
     	"predavacId": 2,
-    	"tekst": "Lorem ipsum dolor sit amet",
-    	"linijaKoda": 67
+    	"tekst": "Lorem ipsum",
+    	"linijaKoda": 42,
+    	"fajlUPitanju": "./src/main/java/org/example/Test.java"
     }
 order: 16413

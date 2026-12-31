@@ -3,6 +3,7 @@ package com.example.lmsserver.klase;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -38,6 +39,8 @@ public class Komentar
     @NotNull
     private Integer linijaKoda;
 
-    // @NotNull
-    // private String fajlUPitanju;
+    @NotBlank
+    @Size(max = 1024)
+    @Column(name = "fajl_u_pitanju", nullable = false, length = 1024)
+    private String fajlUPitanju;
 }

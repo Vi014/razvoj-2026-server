@@ -51,6 +51,7 @@ public class KomentarService
         komentar.setPredavac(predavac);
         komentar.setTekst(request.getTekst().trim());
         komentar.setLinijaKoda(request.getLinijaKoda());
+        komentar.setFajlUPitanju(request.getFajlUPitanju());
         return Konverteri.getInstance().KomentarToKomentarResponse(komentarRepository.save(komentar));
     }
 
@@ -66,6 +67,8 @@ public class KomentarService
         }
 
         komentar.setTekst(request.getTekst().trim());
+        komentar.setFajlUPitanju(request.getFajlUPitanju());
+        komentar.setLinijaKoda(request.getLinijaKoda());
         return Konverteri.getInstance().KomentarToKomentarResponse(komentarRepository.save(komentar));
     }
 

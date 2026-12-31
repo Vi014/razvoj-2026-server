@@ -211,6 +211,7 @@ public class Seeder implements CommandLineRunner
         k.setPredavac(predavac);
         k.setTekst(tekst);
         k.setLinijaKoda(linijaKoda);
+        k.setFajlUPitanju("./Test.java");
         return k;
     }
     //endregion
@@ -634,5 +635,7 @@ public class Seeder implements CommandLineRunner
             }
         }
         //endregion
+
+        studentTerminRepository.deleteByTerminIdAndStudentId(1L, 1L);
     }
 }

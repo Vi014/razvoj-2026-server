@@ -33,6 +33,7 @@ public interface StudentTerminRepository extends JpaRepository<StudentTermin, Lo
 
     long countByTerminIdAndUlazakIsNull(Long terminId);
 
+    @Transactional
     void deleteByTerminIdAndStudentId(Long terminId, Long studentId);
 
 
