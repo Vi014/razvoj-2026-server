@@ -14,6 +14,12 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_student_zadatak",
+                columnNames = {"termin_student_id", "zadatak_id"}
+        )
+)
 @Getter
 @Setter
 @ToString
