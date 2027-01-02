@@ -43,7 +43,9 @@ public class TerminMonitoringService
         boolean terminZavrsen = sada.isAfter(termin.getKraj());
         List<StudentTermin> studenti = studentTerminRepository.findAllForMonitoring(terminId);
         long brojPredalo = studenti.stream().filter(st -> st.getPredaja() != null).count();
-        boolean sviPredali = !studenti.isEmpty() && brojPredalo == studenti.size();
+        // racunaju se samo studenti koji su izasli na termin
+        boolean sviPredali = brojPredalo > 0 && studenti.stream()
+                .allMatch(st -> st.getUlazak() == null || st.getPredaja() != null);
         boolean prikaziResenja = terminZavrsen && sviPredali;
 
         List<StudentMonitoringResponse> studentResponses = studenti.stream()

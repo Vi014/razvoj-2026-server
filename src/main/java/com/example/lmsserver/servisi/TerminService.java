@@ -158,6 +158,12 @@ public class TerminService
         return response;
     }
 
+    @Transactional
+    public List<TerminResponse> terminiPredavaca(Long predavacId)
+    {
+        return terminRepository.findByPredavacIdOrderByPocetakDesc(predavacId).stream().map(this::mapToResponse).toList();
+    }
+
     public Termin findById(long id)
     {
         return terminRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Termin sa id-jem '" + id + "' ne postoji."));

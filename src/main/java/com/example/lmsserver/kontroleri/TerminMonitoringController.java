@@ -17,7 +17,7 @@ public class TerminMonitoringController
 {
     private final TerminMonitoringService monitoringService;
 
-    @PreAuthorize("hasRole('PREDAVAC')")
+    @PreAuthorize("hasRole('PREDAVAC') and @pristupService.jePredavacZaTermin(#id)")
     @GetMapping("/{id}/monitoring")
     public TerminMonitoringResponse getMonitoring(@PathVariable Long id)
     {

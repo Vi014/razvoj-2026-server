@@ -26,6 +26,13 @@ public class TerminController
     final PristupService pristupService;
 
     //region read
+    @GetMapping(path = "/moji")
+    @PreAuthorize("hasRole('PREDAVAC')")
+    public List<TerminResponse> mojiTermini()
+    {
+        return terminService.terminiPredavaca(pristupService.ulogovaniId());
+    }
+
     @GetMapping(path = "/{id}")
     @PreAuthorize("hasRole('PREDAVAC')")
     public TerminResponse getTerminById(@PathVariable int id)

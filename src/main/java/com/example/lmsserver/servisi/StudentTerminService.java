@@ -19,6 +19,33 @@ public class StudentTerminService {
     private final StudentTerminRepository studentTerminRepository;
     private final StudentRepository studentRepository;
     private final TerminRepository terminRepository;
+    private final com.example.lmsserver.repozitorijumi.StudentPredmetRepository studentPredmetRepository;
+
+    /** Vraca indekse koji nisu dodati (ne postoje ili student ne slusa predmet). */
+    @Transactional
+    public List<String> prijaviPoIndeksu(Long terminId, List<String> indeksi) {
+        Termin termin = terminRepository.findById(terminId).orElseThrow();
+        Long predmetId = termin.getProvera().getPredmet().getId();
+        List<String> odbijeni = new java.util.ArrayList<>();
+        for (String indeks : indeksi) {
+            Student student = studentRepository.findByBrojIndeksa(indeks.trim()).orElse(null);
+            if (student == null || !studentPredmetRepository.slusaPredmet(student.getId(), predmetId)) {
+                odbijeni.add(indeks);
+                continue;
+            }
+            StudentTermin st = studentTerminRepository.findByTerminIdAndStudentId(terminId, student.getId());
+            if (st == null) {
+                st = new StudentTermin();
+                st.setTermin(termin);
+                st.setStudent(student);
+            } else if (st.getStatus() != StatusPolaganja.NIJE_PRIJAVLJEN) {
+                continue;
+            }
+            st.setStatus(StatusPolaganja.PRIJAVLJEN);
+            studentTerminRepository.save(st);
+        }
+        return odbijeni;
+    }
 
     @Transactional
     public void addStudentsToTermin(Long terminId, List<Long> studentIds) {

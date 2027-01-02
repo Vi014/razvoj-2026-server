@@ -21,6 +21,12 @@ public class StudentTerminController {
         studentTerminService.addStudentsToTermin(terminId, studentIds);
     }
 
+    @PostMapping(path = "/{terminId}/addByIndex")
+    @PreAuthorize("hasRole('PREDAVAC') and @pristupService.jePredavacZaTermin(#terminId)")
+    public List<String> addByIndex(@PathVariable Long terminId, @RequestBody List<String> indeksi) {
+        return studentTerminService.prijaviPoIndeksu(terminId, indeksi);
+    }
+
     @DeleteMapping(path = "/{terminId}/removeStudents")
     @PreAuthorize("hasRole('PREDAVAC') and @pristupService.jePredavacZaTermin(#terminId)")
     public void removeStudentsFromTermin(@PathVariable Long terminId, @RequestBody List<Long> studentIds) {
